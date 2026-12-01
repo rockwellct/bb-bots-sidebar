@@ -77,8 +77,8 @@ other fields. Use this editor or the state tools—not direct edits to exports.
 Export failures do not lose committed state or prevent conversations.
 The working machine can be offline while state is still readable/editable in BB.
 
-Sessions receive fixed tool/storage guidance, a bounded SOUL excerpt, and the full
-current memory (up to 3,000 characters). There is no per-bot AGENTS instruction
+Sessions receive fixed tool/storage guidance, the complete SOUL (up to 4,096
+characters), and the full current memory (up to 3,000 characters). There is no per-bot AGENTS instruction
 layer. Old bot AGENTS text remains archived in private storage and is not injected,
 editable, or newly exported. Existing oversized memories remain readable without
 truncating stored data; condense them before writing memory again. Existing provider sessions pick up changed system
@@ -152,8 +152,9 @@ Memory reads include full content, sha256, characters, and maxCharacters. If mem
 is full, read it, condense it, then overwrite with that hash. Whole-memory overwrites
 never retry against a newer document; read and merge again after a conflict.
 Fixed guidance uses BB’s static tool-instructions field. Dynamic identity/memory
-stays within BB’s 4,096-character limit, retaining full compliant memory and
-shortening the SOUL excerpt as needed.
+stays within BB’s 32,768-character limit (Plugin SDK 0.6.125+), so the complete
+SOUL and full compliant memory are both injected; only legacy oversized SOUL text
+is excerpted.
 Unused optional tool fields may be omitted or null. Shared memory, routines,
 channels, and scheduled skills are deliberately out of scope. Never store secrets
 in bot state.
